@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Industrial IoT Cost Calculator</title>
+<style>
+body { font-family: Arial; background:#f2f5f9; padding:30px; }
+.container { background:white; padding:25px; width:600px; border-radius:12px; }
+h2 { color:#1b4f72; }
+input, select { width:100%; padding:8px; margin:5px 0; }
+button { background:#1b4f72; color:white; padding:10px; width:100%; border:none; }
+.result { margin-top:20px; font-weight:bold; font-size:18px; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Industrial IoT Hardware Cost Calculator</h2>
+
+<label>Tier 2 Machines (Individual Gateway)</label>
+<input type="number" id="tier2" value="0">
+
+<label>Tier 3 Machines (Legacy)</label>
+<input type="number" id="legacy" value="0">
+
+<label>Machines per Legacy Loop</label>
+<select id="loop">
+<option value="5">5</option>
+<option value="8">8</option>
+<option value="10">10</option>
+</select>
+
+<label>IIoT Gateway Cost</label>
+<input type="number" id="iiot" value="25000">
+
+<label>Retrofit Loop Cost</label>
+<input type="number" id="retro" value="50000">
+
+<label>License Cost</label>
+<input type="number" id="license" value="300000">
+
+<label>Man-Day Charge</label>
+<input type="number" id="mandaycharge" value="8000">
+
+<label>Total Man-Days</label>
+<input type="number" id="manday" value="5">
+
+<label>IIoT Discount (%)</label>
+<input type="number" id="d1" value="25">
+
+<label>Retrofit Discount (%)</label>
+<input type="number" id="d2" value="25">
+
+<button onclick="calculate()">Calculate</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function calculate() {
+
+let tier2 = parseFloat(document.getElementById("tier2").value);
+let legacy = parseFloat(document.getElementById("legacy").value);
+let loop = parseFloat(document.getElementById("loop").value);
+let iiot = parseFloat(document.getElementById("iiot").value);
+let retro = parseFloat(document.getElementById("retro").value);
+let license = parseFloat(document.getElementById("license").value);
+let mandaycharge = parseFloat(document.getElementById("mandaycharge").value);
+let manday = parseFloat(document.getElementById("manday").value);
+let d1 = parseFloat(document.getElementById("d1").value)/100;
+let d2 = parseFloat(document.getElementById("d2").value)/100;
+
+let effectiveIIoT = iiot * (1-d1);
+let effectiveRetro = retro * (1-d2);
+let legacyLoops = legacy / loop;
+
+let total = license 
++ (tier2 * effectiveIIoT)
++ (legacyLoops * effectiveRetro)
++ (manday * mandaycharge);
+
+document.getElementById("result").innerHTML =
+"Estimated Total Project Cost: ₹ " + total.toLocaleString();
+
+}
+</script>
+
+</body>
+</html>
